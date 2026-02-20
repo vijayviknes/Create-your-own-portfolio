@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title> Portfolio Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+    }
+
+    section {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px;
+      scroll-snap-align: start;
+    }
+
+    h1, h2, h3 { text-shadow: 0 0 20px cyan; }
+    p { max-width: 600px; opacity: 0.9; }
+
+    /* Landing */
+    #landing h1 { font-size: 3rem; margin-bottom: 20px; }
+    #landing p { font-style: italic; font-size: 1.2rem; }
+
+    .arrow {
+      margin-top: 30px;
+      font-size: 2rem;
+      animation: bounce 1.5s infinite;
+      cursor: pointer;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+    }
+
+    /* Skills Menu */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .skill-card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(0,255,255,0.3);
+    }
+    .skill-card:hover {
+      transform: scale(1.05);
+      background: rgba(0,255,255,0.2);
+      box-shadow: 0 0 30px cyan;
+    }
+    .skill-card img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* Form */
+    #portfolioForm {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 0 20px cyan;
+    }
+    #portfolioForm input, #portfolioForm textarea {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+    }
+    #portfolioForm button {
+      background: cyan;
+      color: black;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #portfolioForm button:hover { background: #00ffffaa; }
+
+    /* Preview */
+    #portfolioPreview {
+      background: rgba(0,0,0,0.6);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px cyan;
+      width: 90%;
+      max-width: 600px;
+      text-align: left;
+    }
+    #portfolioPreview ul { margin-top: 10px; }
+
+    /* Footer */
+    footer { font-size: 0.9rem; opacity: 0.7; }
+    /* Print-friendly styles for html2pdf clone */
+.printable-clone {
+  background: #ffffff !important;
+  color: #000 !important;
+  box-shadow: none !important;
+  width: 100%;
+  max-width: 780px; /* suitable width for A4 */
+  padding: 18px !important;
+  border-radius: 6px !important;
+  margin: 0 auto;
+  text-align: left;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ensure images scale into the PDF */
+.printable-clone img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 12px auto;
+}
+
+/* tighten up lists and text for PDF */
+.printable-clone h3, .printable-clone h4 {
+  margin: 8px 0;
+}
+.printable-clone p, .printable-clone ul {
+  margin: 6px 0;
+  line-height: 1.25;
+  color: #111; /* dark for readability on white bg */
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Landing -->
+  <section id="landing">
+    <h1>🚀 Build Your Future Portfolio</h1>
+    <p>"Your skills deserve a stage — let’s design it today!"</p>
+    <div class="arrow">⬇</div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Select Your Job Role</h2>
+    <div class="skills">
+      <div class="skill-card" onclick="showForm('Software Developer')">
+        <img src="images.jpeg" alt="">
+        <h3>Software Development</h3>
+      </div>
+      <div class="skill-card" onclick="showForm('Web Design')">
+        <img src="download (2).jpeg" alt="">
+        <h3>Web Design</h3>
+      </div>
+      <div class="skill-card" onclick="showForm('Data Science')">
+        <img src="download (3).jpeg" alt="">
+        <h3>Data Science</h3>
+      </div>
+      <div class="skill-card" onclick="showForm('AI/ML')">
+        <img src="download.jpeg" alt="">
+        <h3>AI / ML</h3>
+      </div>
+      <div class="skill-card" onclick="showForm('Cybersecurity')">
+        <img src="images (1).jpeg" alt="">
+        <h3>Cybersecurity</h3>
+      </div>
+      <div class="skill-card" onclick="showForm('Graphic Design')">
+        <img src="images (2).jpeg" alt="">
+        <h3>Graphic Design</h3>
+      </div>
+      <div class="skill-card" onclick="showForm('Digital Marketing')">
+        <img src="images (3).jpeg" alt="">
+        <h3>Digital Marketing</h3>
+      </div>
+      <div class="skill-card" onclick="showForm('Teacher/Trainer')">
+        <img src="download (1).jpeg" alt="">
+        <h3>Teacher / Trainer</h3>
+      </div>
+      <div class="skill-card" onclick="showForm('photography')">
+        <img src="images (4).jpeg" alt="">
+        <h3>photography</h3>
+      </div>
+      <div class="skill-card" onclick="showForm('healthcare')">
+        <img src="images (6).jpeg" alt="">
+        <h3>healthcare</h3>
+      </div>
+      <div class="skill-card" onclick="showForm('art designers')">
+        <img src="images (7).jpeg" alt="">
+        <h3>art designers</h3>
+      </div>
+      <div class="skill-card" onclick="showForm('skill trades')">
+        <img src="images (5).jpeg" alt="">
+        <h3>skill trades</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section id="formSection">
+    <h2 id="formTitle">Fill  Details</h2>
+    <div id="portfolioForm">
+     <input type="text" id="name" placeholder="Your Name">
+     <input type="text" id="email" placeholder="Your Email">
+     <textarea id="about" placeholder="About You"></textarea>
+     <input type="text" id="skillsInput" placeholder="Your Skills (comma separated)">
+  
+     <!-- New fields for image and caption -->
+     <input type="file" id="imageUpload" accept="image/*">
+     <input type="text" id="captionInput" placeholder="Short caption about your project">
+
+     <input type="file" id="imageUpload2" accept="image/*">
+     <input type="text" id="captionInput2" placeholder="Another caption about your project">
+
+     <button onclick="generatePortfolio()">Generate Portfolio</button>
+    </div>
+
+  </section>
+
+  <!-- Preview -->
+  <section id="preview">
+    <h2>Portfolio Preview</h2>
+    <div id="portfolioPreview">
+      <h3 id="pName"></h3>
+      <p id="pEmail"></p>
+      <p id="pAbout"></p>
+      <img id="pImage" src="" alt="Project image" style="max-width:100%; border-radius:10px; margin-top:10px;">
+      <p id="pCaption" style="font-style:italic; opacity:0.8;"></p>
+      <img id="pImage2" src="" alt="project image" style="max-width: 100%; border-radius: 10px; margin-top:10px;">
+      <p id="pCaption2" style="font-style: italic; opacity: 0.8;"></p>
+      <h4>Skills:</h4>
+      <ul id="pSkills"></ul>
+      <button onclick="downloadPortfolio()">Download PDF</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <section>
+    <footer>
+      © 2025 Portfolio Maker | Created by Vijay Viknes
+    </footer>
+  </section>
+
+  <!-- Script -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+  <script>
+    let selectedSkill = "";
+
+    function showForm(skill) {
+      selectedSkill = skill;
+      document.getElementById("formTitle").innerText = "Portfolio for " + skill;
+      document.getElementById("formSection").scrollIntoView({behavior: "smooth"});
+    }
+    function generatePortfolio() {
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const about = document.getElementById("about").value;
+  const skills = document.getElementById("skillsInput").value.split(",");
+  const caption1 = document.getElementById("captionInput").value;
+  const caption2 = document.getElementById("captionInput2").value;
+  const imageFile1 = document.getElementById("imageUpload").files[0];
+  const imageFile2 = document.getElementById("imageUpload2").files[0];
+
+  document.getElementById("pName").innerText = name + " — " + selectedSkill;
+  document.getElementById("pEmail").innerText = "📧 " + email;
+  document.getElementById("pAbout").innerText = about;
+  document.getElementById("pCaption").innerText = caption1;
+  document.getElementById("pCaption2").innerText = caption2;
+
+  // Clear old skills and re-add
+  let skillList = document.getElementById("pSkills");
+  skillList.innerHTML = "";
+  skills.forEach(s => {
+    let li = document.createElement("li");
+    li.innerText = s.trim();
+    skillList.appendChild(li);
+  });
+
+  // Image 1
+  if (imageFile1) {
+    const reader1 = new FileReader();
+    reader1.onload = function(e) {
+      document.getElementById("pImage").src = e.target.result;
+    };
+    reader1.readAsDataURL(imageFile1);
+  } else {
+    document.getElementById("pImage").src = "";
+  }
+
+  // Image 2
+  if (imageFile2) {
+    const reader2 = new FileReader();
+    reader2.onload = function(e) {
+      document.getElementById("pImage2").src = e.target.result;
+    };
+    reader2.readAsDataURL(imageFile2);
+  } else {
+    document.getElementById("pImage2").src = "";
+  }
+
+  document.getElementById("preview").scrollIntoView({behavior: "smooth"});
+}
+
+
+    
+    function downloadPortfolio() {
+  // Source element
+  const source = document.getElementById("portfolioPreview");
+
+  // Create a clean clone to avoid 100vh/scroll-snap issues and remove shadows
+  const clone = source.cloneNode(true);
+  clone.classList.add("printable-clone");
+
+  // Force text color and background for readability in PDF
+  clone.style.background = "#fff";
+  clone.style.color = "#111";
+  clone.style.boxShadow = "none";
+  clone.style.borderRadius = "6px";
+  clone.style.padding = "18px";
+  clone.style.width = "780px"; // fit well into A4 with margins
+
+  // If image uses lazy or class visibility, ensure it has src set and visible
+  const img = clone.querySelector("#pImage");
+  if (img && img.src) {
+    img.style.display = "block";
+    img.style.maxWidth = "100%";
+    img.style.height = "auto";
+  }
+
+  // Create a container to hold clone off-screen (so styles apply but not visible)
+  const container = document.createElement("div");
+  container.style.position = "fixed";
+  container.style.left = "-9999px";
+  container.style.top = "0";
+  container.appendChild(clone);
+  document.body.appendChild(container);
+
+  // Setup html2pdf options for good sizing and image handling
+  const opt = {
+    margin: [10, 8, 10, 8], // mm top,right,bottom,left
+    filename: (document.getElementById("name").value || "portfolio") + "_portfolio.pdf",
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: {
+      scale: 2,            // higher scale = sharper PDF image
+      useCORS: true,       // try to enable cross-origin images
+      allowTaint: true,
+      logging: false,
+      scrollY: 0
+    },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+  };
+
+  
+  html2pdf().set(opt).from(clone).toPdf().get('pdf').then(function (pdf) {
+    // Optional: adjust PDF pages if needed
+  }).save().finally(() => {
+    // Clean up: remove clone container
+    document.body.removeChild(container);
+  });
+}
+</script>
+</body>
+</html>
